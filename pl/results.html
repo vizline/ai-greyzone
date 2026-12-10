@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twój wynik: AI na studiach</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="lang-switch" id="lang-link" href="../results.html">English</a>
+  <h1>Twój wynik</h1>
+
+  <form id="lookup" autocomplete="off">
+    <input type="text" id="pid" placeholder="twój kod" maxlength="20" spellcheck="false" autocapitalize="off" aria-label="twój kod">
+    <div class="row">
+      <button type="submit" class="primary" id="show-btn">Pokaż wynik</button>
+      <div class="segmented" id="scope" role="group" aria-label="Porównaj z">
+        <button type="button" data-scope="today">Dziś</button><button type="button" data-scope="all">Wszystkie dni</button>
+      </div>
+      <button type="button" class="link hidden" id="refresh-btn">Odśwież</button>
+    </div>
+    <div class="small muted" id="updated"></div>
+    <div class="error" id="err"></div>
+  </form>
+
+  <div id="out" class="hidden">
+    <div class="stats">
+      <div class="stat"><div class="value" id="v-score">–</div><div class="label">twój wynik (0 = wszystko nieakceptowalne, 1 = wszystko akceptowalne)</div></div>
+      <div class="stat" id="s-pct"><div class="value" id="v-pct">–</div><div class="label" id="l-pct"></div></div>
+      <div class="stat" id="s-mean"><div class="value" id="v-mean">–</div><div class="label" id="l-mean"></div></div>
+    </div>
+
+    <div class="notice hidden" id="first"></div>
+
+    <div id="group">
+      <div class="strip" id="strip"></div>
+      <p class="small muted" id="strip-note"></p>
+
+      <h2 id="items-heading"></h2>
+      <div class="legend">
+        <span><i class="sw acc"></i>Etycznie akceptowalne</span>
+        <span><i class="sw grey"></i>Szara strefa</span>
+        <span><i class="sw unacc"></i>Jednoznacznie nieakceptowalne</span>
+      </div>
+      <div id="items"></div>
+    </div>
+  </div>
+
+  <footer><a href="index.html" style="color:inherit">← Wróć do ankiety</a></footer>
+</main>
+
+<script src="../config.js"></script>
+<script src="../items.js"></script>
+<script src="../items_pl.js"></script>
+<script src="../strings.js"></script>
+<script src="../results.js"></script>
+</body>
+</html>

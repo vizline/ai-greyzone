@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI na studiach: gdzie jest granica?</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="lang-switch" id="lang-link" href="../index.html">English</a>
+
+  <!-- 1. Code -->
+  <section id="screen-id">
+    <h1>AI na studiach: gdzie jest granica?</h1>
+    <p>Zobaczysz 15 krótkich opisów sytuacji, w których studenci korzystają z AI. Przy każdym zdecyduj, czy to <b>etycznie akceptowalne</b>, <b>szara strefa</b>, czy <b>jednoznacznie nieakceptowalne</b>. Zajmie to około 3 minut.</p>
+    <p class="muted">Ankieta jest anonimowa. Nie zbieramy imienia, adresu e-mail ani żadnych innych danych osobowych. Aby potem zobaczyć swój wynik, wymyśl własny kod (3–20 liter lub cyfr, np. <i>niebieski42</i>). Nie używaj imienia, nazwiska ani numeru albumu.</p>
+    <form id="id-form" autocomplete="off">
+      <input type="text" id="pid" placeholder="twój kod" maxlength="20" spellcheck="false" autocapitalize="off" aria-label="twój kod">
+      <div class="error" id="id-error"></div>
+      <div class="row"><button type="submit" class="primary" id="start-btn">Zaczynamy</button></div>
+    </form>
+  </section>
+
+  <!-- 2. Carousel -->
+  <section id="screen-survey" class="hidden">
+    <div class="progress-meta"><span id="counter">1 / 15</span><span id="code-label"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="viewport"><div class="track" id="track"></div></div>
+    <div class="row">
+      <button type="button" class="link" id="back-btn">← Wstecz</button>
+    </div>
+  </section>
+
+  <!-- 3. Submit -->
+  <section id="screen-submit" class="hidden">
+    <h1>Oceniono wszystkie 15 opisów.</h1>
+    <p class="muted">Możesz wrócić i zmienić dowolną odpowiedź albo wysłać je teraz.</p>
+    <div class="row">
+      <button type="button" class="primary" id="submit-btn">Wyślij</button>
+      <button type="button" class="link" id="review-btn">← Wróć do ostatniego opisu</button>
+    </div>
+    <div class="error" id="submit-error"></div>
+  </section>
+
+  <!-- 4. Done -->
+  <section id="screen-done" class="hidden">
+    <h1>Dziękujemy.</h1>
+    <p>Twój kod to <b id="done-code"></b>. Zachowaj go, jeśli chcesz sprawdzić wynik później (dziś).</p>
+    <div class="row"><a class="button primary" id="result-link" href="results.html">Sprawdź swój wynik →</a></div>
+  </section>
+
+</main>
+
+<script src="../config.js"></script>
+<script src="../items.js"></script>
+<script src="../items_pl.js"></script>
+<script src="../strings.js"></script>
+<script src="../survey.js"></script>
+</body>
+</html>

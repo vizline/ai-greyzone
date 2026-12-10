@@ -139,3 +139,12 @@ button.link:hover { background: none; color: #555; }
 .notice { border: 1.5px solid var(--ink); padding: 16px 18px; margin: 24px 0; font-size: 15px; }
 
 footer { margin-top: 64px; font-size: 13px; color: #777; }
+
+/* language switch and scope toggle */
+.lang-switch { display: block; width: fit-content; margin: -28px 0 20px auto; font-size: 13px; letter-spacing: 0.06em; color: var(--ink); text-underline-offset: 3px; }
+@media (max-width: 560px) { .lang-switch { margin-top: -12px; } }
+.segmented { display: inline-flex; }
+.segmented button { padding: 12px 16px; font-size: 14px; }
+.segmented button + button { border-left: 0; }
+.segmented button.selected { background: var(--ink); color: var(--paper); }
+#updated { margin-top: 14px; }
