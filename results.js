@@ -6,32 +6,21 @@
   let current = "";
 
   const params = new URLSearchParams(location.search);
-  let scope = params.get("scope") === "all" ? "all" : "today";
   let initial = params.get("id") || "";
   if (!initial) { try { initial = sessionStorage.getItem("greyzone_id") || ""; } catch (e) {} }
   $("pid").value = initial;
 
   $("lookup").addEventListener("submit", (e) => { e.preventDefault(); load($("pid").value.trim()); });
   $("refresh-btn").addEventListener("click", () => load(current));
-  document.querySelectorAll("#scope button").forEach((b) => b.addEventListener("click", () => {
-    scope = b.dataset.scope;
-    markScope();
-    if (current) load(current);
-  }));
-  markScope();
   syncLangLink();
   if (initial) load(initial);
 
-  function markScope() {
-    document.querySelectorAll("#scope button").forEach((b) => b.classList.toggle("selected", b.dataset.scope === scope));
-  }
   function syncLangLink() {
     const a = $("lang-link");
     if (!a) return;
     const base = a.getAttribute("href").split("?")[0];
     const q = new URLSearchParams();
     if (current || initial) q.set("id", current || initial);
-    if (scope === "all") q.set("scope", "all");
     a.href = base + (q.toString() ? "?" + q : "");
   }
 
@@ -45,7 +34,7 @@
     const btn = $("show-btn"), rb = $("refresh-btn");
     btn.disabled = true; rb.disabled = true; rb.textContent = S.loading;
     try {
-      const r = await fetch(SCRIPT_URL + "?action=results&scope=" + scope + "&id=" + encodeURIComponent(id) + "&t=" + Date.now());
+      const r = await fetch(SCRIPT_URL + "?action=results&scope=all&id=" + encodeURIComponent(id) + "&t=" + Date.now());
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || "server error");
       if (!d.found) {
@@ -54,7 +43,7 @@
         return;
       }
       current = id;
-      history.replaceState(null, "", "?id=" + encodeURIComponent(id) + (scope === "all" ? "&scope=all" : ""));
+      history.replaceState(null, "", "?id=" + encodeURIComponent(id));
       syncLangLink();
       render(d);
     } catch (e) {
@@ -65,12 +54,11 @@
   }
 
   function render(d) {
-    const sc = d.scope === "all" ? "all" : "today";   // an older back end ignores scope and answers for today
+    const sc = d.scope === "all" ? "all" : "today";   // the first version of the back end answers for today only
     $("out").classList.remove("hidden");
     $("refresh-btn").classList.remove("hidden");
     const time = new Date().toLocaleTimeString(S.locale || [], { hour: "2-digit", minute: "2-digit" });
     let line = S.updated(time) + " · " + S.people(d.n) + " " + S.scopeWord[sc];
-    if (d.nByLang) line += " (" + S.byLang(d.nByLang) + ")";
     $("updated").textContent = line;
     $("v-score").textContent = fmt(d.user.mean);
 

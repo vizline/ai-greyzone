@@ -116,7 +116,7 @@
     if (!SCRIPT_URL) { $("submit-error").textContent = S.notConnected; return; }
     const btn = $("submit-btn");
     btn.disabled = true; btn.textContent = S.sending;
-    const payload = { id: pid, answers: answers, order: order.map((o) => o.id), lang: LANG };
+    const payload = { id: pid, answers: answers, order: order.map((o) => o.id) };
     try {
       const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) }); // text/plain: no CORS preflight
       const j = await r.json();
